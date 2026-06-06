@@ -1,0 +1,72 @@
+<div class="categories-page">
+  <div class="header-section">
+    <h1>Explore Categories</h1>
+    <p>Browse books curated by topic and find exactly what you are looking for.</p>
+  </div>
+
+  <div class="categories-grid">
+    @for (cat of categoriesData; track cat.name) {
+      <div 
+        class="category-card" 
+        [class.active]="selectedCategory() === cat.name"
+        (click)="selectCategory(cat.name)"
+        [style.border-left-color]="cat.color">
+        
+        <div class="category-icon" [style.background-color]="cat.color + '18'" [style.color]="cat.color">
+          <mat-icon>{{ cat.icon }}</mat-icon>
+        </div>
+        
+        <div class="category-info">
+          <h3>{{ cat.name }}</h3>
+          <p>{{ cat.description }}</p>
+        </div>
+
+        <div class="category-badge" [style.background-color]="cat.color" [style.color]="'#fff'">
+          {{ categoryCounts()[cat.name] || 0 }}
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (selectedCategory()) {
+    <div class="category-results-section mt-5 animate-fade-in">
+      <div class="results-header d-flex justify-content-between align-items-center mb-4">
+        <h2>Books in <span>{{ selectedCategory() }}</span></h2>
+        <button mat-button color="warn" (click)="selectedCategory.set(null)">Clear Filter</button>
+      </div>
+
+      @if (filteredBooks().length > 0) {
+        <div class="row g-4">
+          @for (book of filteredBooks(); track book.id) {
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+              <mat-card class="book-card-premium">
+                <div class="card-cover-wrapper">
+                  <img [src]="book.cover" [alt]="book.title">
+                  <span class="status-badge" [class.available]="book.status === 'Available'">
+                    {{ book.status }}
+                  </span>
+                </div>
+                <mat-card-content class="card-content-custom">
+                  <h3>{{ book.title }}</h3>
+                  <p class="author">By {{ book.author }}</p>
+                  <p class="price">&#8377;{{ book.price }}</p>
+                  <p class="desc">{{ book.description }}</p>
+                </mat-card-content>
+                <mat-card-actions class="card-actions-custom">
+                  <button mat-flat-button color="primary" class="w-100" [disabled]="book.status === 'Unavailable'" (click)="addToCart(book)">
+                    <mat-icon>shopping_cart</mat-icon> Add To Cart
+                  </button>
+                </mat-card-actions>
+              </mat-card>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="no-books-msg py-5 text-center">
+          <mat-icon class="large-icon">library_books</mat-icon>
+          <p class="mt-3">No books available in this category yet.</p>
+        </div>
+      }
+    </div>
+  }
+</div>

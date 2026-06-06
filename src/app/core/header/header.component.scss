@@ -1,0 +1,199 @@
+$header-breakpoint: 992px;
+$header-height: 70px;
+$primary-color: #4f46e5;
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: $header-height;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  @media (max-width: 991px) {
+    padding: 0 16px;
+  }
+}
+
+.header-start {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-btn {
+  color: #1e293b;
+  display: none;
+
+  @media (max-width: 991px) {
+    display: inline-flex;
+    margin-right: 4px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 850;
+  font-size: 1.4rem;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  .brand-icon {
+    font-size: 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 1.2rem;
+  }
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  @media (max-width: 991px) {
+    display: none; // Hides links in header on mobile since they are in the sidebar
+  }
+}
+
+.nav-link {
+  color: #475569;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 16px;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+  position: relative;
+
+  &:hover {
+    color: #4f46e5;
+    background: rgba(79, 70, 229, 0.05);
+  }
+
+  &.active-link {
+    color: #4f46e5;
+    background: rgba(79, 70, 229, 0.08);
+  }
+}
+
+.badge-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 20px;
+  color: #ffffff;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  
+  &.wishlist-badge {
+    background: #ec4899;
+  }
+  
+  &.cart-badge {
+    background: #4f46e5;
+  }
+}
+
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .login-btn {
+    color: #475569;
+    font-weight: 600;
+    
+    &:hover {
+      color: #4f46e5;
+      background: rgba(79, 70, 229, 0.04);
+    }
+  }
+
+  .register-btn {
+    border-radius: 10px;
+    padding: 0 16px;
+  }
+}
+
+.profile-trigger {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.premium-menu {
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid #e2e8f0;
+
+  .menu-user-header {
+    background: #f8fafc;
+    .user-name {
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+    .user-email {
+      font-size: 0.8rem;
+    }
+  }
+}

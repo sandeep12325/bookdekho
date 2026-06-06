@@ -1,0 +1,196 @@
+<div class="books-page">
+  <!-- Top Bar: Title & Action -->
+  <div class="header-section d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+      <h1>Library Catalog</h1>
+      <p>Browse through our collection of premium books or manage the catalog.</p>
+    </div>
+    <button mat-raised-button color="primary" class="add-book-btn px-3 py-2" (click)="openAddForm()">
+      <mat-icon>add</mat-icon> Add New Book
+    </button>
+  </div>
+
+  <!-- Search & Category Filters -->
+  <div class="filter-section p-3 mb-4">
+    <div class="row align-items-center g-3">
+      <!-- Search Input -->
+      <div class="col-lg-4 col-md-12">
+        <div class="search-input-wrapper">
+          <mat-icon class="search-icon">search</mat-icon>
+          <input 
+            type="text" 
+            placeholder="Search by title or author..." 
+            [value]="searchQuery()" 
+            (input)="onSearch($event)">
+        </div>
+      </div>
+      <!-- Category Chips -->
+      <div class="col-lg-8 col-md-12">
+        <div class="category-tabs-container">
+          @for (cat of categories; track cat) {
+            <button 
+              class="category-tab-btn" 
+              [class.active]="selectedCategory() === cat"
+              (click)="selectCategory(cat)">
+              {{ cat }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Books Grid -->
+  @if (filteredBooks().length > 0) {
+    <div class="row g-4">
+      @for (book of filteredBooks(); track book.id) {
+        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+          <mat-card class="book-card-premium">
+            <div class="card-cover-wrapper">
+              <img [src]="book.cover" [alt]="book.title">
+              <span class="status-badge" [class.available]="book.status === 'Available'">
+                {{ book.status }}
+              </span>
+              <button 
+                mat-icon-button 
+                class="wishlist-btn" 
+                [class.active]="isInWishlist(book.id)"
+                (click)="toggleWishlist(book)"
+                matTooltip="Wishlist">
+                <mat-icon>{{ isInWishlist(book.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+              </button>
+            </div>
+
+            <mat-card-content class="card-content-custom">
+              <span class="cat-tag">{{ book.category }}</span>
+              <h3>{{ book.title }}</h3>
+              <p class="author">By {{ book.author }}</p>
+              <p class="price">&#8377;{{ book.price }}</p>
+              <p class="desc">{{ book.description }}</p>
+            </mat-card-content>
+
+            <mat-card-actions class="card-actions-custom">
+              <!-- Customer Actions -->
+              <button 
+                mat-flat-button 
+                color="primary" 
+                class="w-100 mb-2 buy-btn"
+                [disabled]="book.status === 'Unavailable'"
+                (click)="addToCart(book)">
+                <mat-icon>shopping_cart</mat-icon> Add to Cart
+              </button>
+              
+              <!-- Admin Actions -->
+              <div class="admin-actions d-flex gap-2 w-100">
+                <button mat-stroked-button class="flex-grow-1 edit-btn" (click)="openEditForm(book)">
+                  <mat-icon>edit</mat-icon> Edit
+                </button>
+                <button mat-stroked-button color="warn" class="flex-grow-1 delete-btn" (click)="deleteBook(book.id)">
+                  <mat-icon>delete</mat-icon> Delete
+                </button>
+              </div>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-books py-5 text-center">
+      <mat-icon class="large-icon">search_off</mat-icon>
+      <h2>No Books Found</h2>
+      <p>Try modifying your search queries or selecting another category.</p>
+    </div>
+  }
+
+  <!-- Add/Edit Book Drawer Modal Overlay -->
+  @if (showForm()) {
+    <div class="form-overlay animate-fade-in" (click)="closeForm()">
+      <div class="form-drawer" (click)="$event.stopPropagation()">
+        <div class="drawer-header d-flex justify-content-between align-items-center p-3 border-bottom">
+          <h2>{{ isEditMode() ? 'Edit Book Details' : 'Add New Book' }}</h2>
+          <button mat-icon-button (click)="closeForm()"><mat-icon>close</mat-icon></button>
+        </div>
+        <form [formGroup]="bookForm" (ngSubmit)="onSubmitBook()" class="drawer-body p-4">
+          <!-- Title -->
+          <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label>Book Title</mat-label>
+            <input matInput placeholder="Enter book title" formControlName="title">
+            <mat-error *ngIf="bookForm.get('title')?.touched && bookForm.get('title')?.errors?.['required']">
+              Title is required.
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Author -->
+          <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label>Author Name</mat-label>
+            <input matInput placeholder="Enter author name" formControlName="author">
+            <mat-error *ngIf="bookForm.get('author')?.touched && bookForm.get('author')?.errors?.['required']">
+              Author is required.
+            </mat-error>
+          </mat-form-field>
+
+          <div class="row">
+            <!-- Category -->
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="w-100 mb-3">
+                <mat-label>Category</mat-label>
+                <mat-select formControlName="category">
+                  @for (cat of categories.slice(1); track cat) {
+                    <mat-option [value]="cat">{{ cat }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <!-- Price -->
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="w-100 mb-3">
+                <mat-label>Price (&#8377;)</mat-label>
+                <input matInput type="number" placeholder="Price" formControlName="price">
+                <mat-error *ngIf="bookForm.get('price')?.touched && bookForm.get('price')?.errors?.['required']">
+                  Price is required.
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Status -->
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="w-100 mb-3">
+                <mat-label>Availability Status</mat-label>
+                <mat-select formControlName="status">
+                  <mat-option value="Available">Available</mat-option>
+                  <mat-option value="Unavailable">Unavailable</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <!-- Cover URL -->
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="w-100 mb-3">
+                <mat-label>Cover Image URL</mat-label>
+                <input matInput placeholder="Image URL" formControlName="cover">
+                <mat-error *ngIf="bookForm.get('cover')?.touched && bookForm.get('cover')?.errors?.['required']">
+                  Cover image URL is required.
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <mat-form-field appearance="outline" class="w-100 mb-4">
+            <mat-label>Short Description</mat-label>
+            <textarea matInput rows="4" placeholder="Enter brief description..." formControlName="description"></textarea>
+            <mat-error *ngIf="bookForm.get('description')?.touched && bookForm.get('description')?.errors?.['required']">
+              Description is required.
+            </mat-error>
+          </mat-form-field>
+
+          <div class="drawer-actions d-flex gap-3 justify-content-end">
+            <button type="button" mat-outlined-button (click)="closeForm()">Cancel</button>
+            <button type="submit" mat-flat-button color="primary">{{ isEditMode() ? 'Save Changes' : 'Create Book' }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

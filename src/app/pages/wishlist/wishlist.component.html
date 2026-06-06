@@ -1,0 +1,47 @@
+<div class="wishlist-page">
+  <div class="header-section mb-4">
+    <h1>My Wishlist</h1>
+    <p>Keep track of the books you want to read. Add them to your cart when you're ready.</p>
+  </div>
+
+  @if (booksService.wishlist().length > 0) {
+    <div class="row g-4">
+      @for (book of booksService.wishlist(); track book.id) {
+        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+          <mat-card class="wishlist-card-premium">
+            <div class="card-cover-wrapper">
+              <img [src]="book.cover" [alt]="book.title">
+              <button mat-icon-button class="remove-btn" (click)="removeFromWishlist(book.id)" matTooltip="Remove from Wishlist">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+            
+            <mat-card-content class="card-content-custom">
+              <h3>{{ book.title }}</h3>
+              <p class="author">By {{ book.author }}</p>
+              <p class="price">&#8377;{{ book.price }}</p>
+            </mat-card-content>
+
+            <mat-card-actions class="card-actions-custom d-flex gap-2">
+              <button mat-stroked-button class="flex-grow-1" (click)="removeFromWishlist(book.id)">
+                Remove
+              </button>
+              <button mat-flat-button color="primary" class="flex-grow-1" [disabled]="book.status === 'Unavailable'" (click)="moveToCart(book)">
+                <mat-icon>shopping_cart</mat-icon> Move to Cart
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-wishlist text-center py-5">
+      <mat-icon class="large-icon">favorite_border</mat-icon>
+      <h2>Your Wishlist is Empty</h2>
+      <p>Explore our library and save your favorite books here!</p>
+      <button mat-raised-button color="primary" class="mt-3 px-4 py-2" routerLink="/books">
+        Explore Books
+      </button>
+    </div>
+  }
+</div>

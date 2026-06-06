@@ -1,0 +1,243 @@
+.cart-page {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  .header-section {
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    p {
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+  }
+}
+
+.cart-items-card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  padding: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+
+  table {
+    margin: 0;
+
+    th {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 16px;
+    }
+
+    td {
+      padding: 20px 0;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+      font-size: 1.05rem;
+    }
+  }
+}
+
+.book-info-cell {
+  .book-cover {
+    width: 60px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+  }
+
+  h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  .category-badge {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+}
+
+.quantity-controller {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 30px;
+  padding: 2px;
+
+  button {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .quantity-value {
+    font-weight: 700;
+    min-width: 24px;
+    text-align: center;
+    color: #0f172a;
+  }
+}
+
+.item-total-price {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+// Mobile View Items
+.book-cover-mobile {
+  width: 50px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.mobile-item-card {
+  h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .category-badge {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: inline-block;
+  }
+
+  .price-mobile {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0;
+  }
+}
+
+// Summary Card
+.summary-card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  padding: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+
+  hr {
+    border-color: #e2e8f0;
+    margin: 16px 0;
+  }
+
+  .summary-row {
+    font-size: 1.05rem;
+    color: #475569;
+
+    span:last-child {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .shipping-free {
+      color: #10b981 !important;
+      font-weight: 700 !important;
+    }
+  }
+
+  .total-row {
+    font-size: 1.35rem;
+    color: #0f172a;
+    font-weight: 800;
+
+    span:last-child {
+      font-weight: 800;
+      color: #4f46e5;
+    }
+  }
+
+  .checkout-btn {
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 12px;
+  }
+}
+
+.empty-cart {
+  background: #f8fafc;
+  border-radius: 20px;
+  border: 2px dashed #cbd5e1;
+  padding: 60px 20px;
+  margin-top: 40px;
+
+  .large-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #cbd5e1;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #64748b;
+    font-size: 1.05rem;
+    margin-bottom: 24px;
+  }
+
+  button {
+    border-radius: 12px;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 768px) {
+  .cart-page {
+    padding: 16px;
+
+    .header-section {
+      h1 { font-size: 1.8rem; }
+      p { font-size: 0.95rem; }
+    }
+  }
+
+  .cart-items-card {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,80 @@
+<div class="sidebar-container">
+  <!-- Top Profile Summary -->
+  <div class="profile-summary">
+    @if (userDetails) {
+      <div class="user-avatar-circle">{{ userInitial }}</div>
+      <div class="user-meta mt-3">
+        <h3>{{ userDetails.first_name || userDetails.username }}</h3>
+        <p>{{ userDetails.email }}</p>
+      </div>
+    } @else {
+      <div class="welcome-box">
+        <span class="welcome-icon">📚</span>
+        <h3>Book Dekho</h3>
+        <p>Your personal library portal</p>
+      </div>
+    }
+  </div>
+
+  <!-- Navigation Menu -->
+  <div class="menu-section">
+    <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }" (click)="onNavClick()">
+      <mat-icon>home</mat-icon>
+      <span>Home</span>
+    </a>
+
+    <a routerLink="/books" routerLinkActive="active-link" (click)="onNavClick()">
+      <mat-icon>menu_book</mat-icon>
+      <span>Books</span>
+    </a>
+
+    <a routerLink="/categories" routerLinkActive="active-link" (click)="onNavClick()">
+      <mat-icon>category</mat-icon>
+      <span>Categories</span>
+    </a>
+
+    <a routerLink="/wishlist" routerLinkActive="active-link" (click)="onNavClick()" class="badge-link-item">
+      <div class="d-flex align-items-center gap-3">
+        <mat-icon>favorite</mat-icon>
+        <span>Wishlist</span>
+      </div>
+      @if (booksService.wishlistCount() > 0) {
+        <span class="sidebar-badge wishlist-badge">{{ booksService.wishlistCount() }}</span>
+      }
+    </a>
+
+    <a routerLink="/cart" routerLinkActive="active-link" (click)="onNavClick()" class="badge-link-item">
+      <div class="d-flex align-items-center gap-3">
+        <mat-icon>shopping_cart</mat-icon>
+        <span>Cart</span>
+      </div>
+      @if (booksService.cartCount() > 0) {
+        <span class="sidebar-badge cart-badge">{{ booksService.cartCount() }}</span>
+      }
+    </a>
+
+    <a routerLink="/profile" routerLinkActive="active-link" (click)="onNavClick()">
+      <mat-icon>person</mat-icon>
+      <span>Profile</span>
+    </a>
+  </div>
+
+  <!-- Bottom Actions -->
+  <div class="action-section">
+    @if (userDetails) {
+      <button mat-flat-button color="warn" class="w-100 logout-btn py-2" (click)="logOut()">
+        <mat-icon>logout</mat-icon>
+        Logout
+      </button>
+    } @else {
+      <div class="d-flex flex-column gap-2">
+        <button mat-stroked-button class="w-100 auth-btn py-2" routerLink="/login" (click)="onNavClick()">
+          Login
+        </button>
+        <button mat-flat-button color="primary" class="w-100 auth-btn py-2" routerLink="/register" (click)="onNavClick()">
+          Register
+        </button>
+      </div>
+    }
+  </div>
+</div>

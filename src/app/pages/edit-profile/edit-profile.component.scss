@@ -1,0 +1,40 @@
+.edit-profile-page {
+  padding: 24px;
+  background: #f8fafc;
+  min-height: calc(100vh - 70px);
+}
+
+.edit-profile-card {
+  max-width: 650px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+
+  .header-section {
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 850;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    p {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+  }
+}
+
+.action-buttons {
+  button {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 8px 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .edit-profile-page {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,75 @@
+<header class="app-header">
+  <div class="header-inner">
+    <!-- Left Menu Toggle & Brand -->
+    <div class="header-start">
+      @if (showMenuToggle) {
+        <button mat-icon-button class="menu-btn" (click)="toggleSidebar()" aria-label="Toggle navigation">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <a class="brand" routerLink="/">
+        <span class="brand-icon">📚</span>
+        <span class="brand-text">Book Dekho</span>
+      </a>
+    </div>
+
+    <!-- Center Navigation Links (Desktop only) -->
+    <nav class="header-nav">
+      <a class="nav-link" routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+      <a class="nav-link" routerLink="/books" routerLinkActive="active-link">
+        Books
+      </a>
+      <a class="nav-link" routerLink="/categories" routerLinkActive="active-link">
+        Categories
+      </a>
+      <a class="nav-link badge-link" routerLink="/wishlist" routerLinkActive="active-link">
+        Wishlist
+        @if (booksService.wishlistCount() > 0) {
+          <span class="nav-badge wishlist-badge">{{ booksService.wishlistCount() }}</span>
+        }
+      </a>
+      <a class="nav-link badge-link" routerLink="/cart" routerLinkActive="active-link">
+        Cart
+        @if (booksService.cartCount() > 0) {
+          <span class="nav-badge cart-badge">{{ booksService.cartCount() }}</span>
+        }
+      </a>
+    </nav>
+
+    <!-- Right Profile / Auth Buttons -->
+    <div class="header-end">
+      @if (userDetails) {
+        <button mat-icon-button [matMenuTriggerFor]="profileMenu" class="profile-trigger">
+          <div class="profile-circle">{{ userInitial }}</div>
+        </button>
+        
+        <mat-menu #profileMenu="matMenu" class="premium-menu">
+          <div class="menu-user-header px-3 py-2 border-bottom">
+            <p class="user-name mb-0 font-weight-bold">{{ userDetails.first_name || userDetails.username }}</p>
+            <p class="user-email text-muted mb-0 small">{{ userDetails.email }}</p>
+          </div>
+          <button mat-menu-item routerLink="/profile">
+            <mat-icon>person_outline</mat-icon>
+            <span>My Profile</span>
+          </button>
+          <button mat-menu-item routerLink="/edit-profile">
+            <mat-icon>edit_note</mat-icon>
+            <span>Edit Profile</span>
+          </button>
+          <hr class="my-1">
+          <button mat-menu-item (click)="logOut()" class="text-danger">
+            <mat-icon class="text-danger">logout</mat-icon>
+            <span>Logout</span>
+          </button>
+        </mat-menu>
+      } @else {
+        <div class="auth-actions">
+          <button mat-button class="auth-btn login-btn" routerLink="/login">Login</button>
+          <button mat-raised-button color="primary" class="auth-btn register-btn" routerLink="/register">Register</button>
+        </div>
+      }
+    </div>
+  </div>
+</header>
