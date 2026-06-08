@@ -1,0 +1,59 @@
+<div class="map-page-container container-fluid py-4 animate-fade-in">
+  <div class="row">
+    <div class="col-12">
+      <div class="map-card-wrapper shadow-lg">
+        <!-- Header -->
+        <div class="map-header d-flex justify-content-between align-items-center p-3 border-bottom">
+          <div class="d-flex align-items-center gap-2">
+            <mat-icon class="map-icon-title">map</mat-icon>
+            <h2 class="m-0 page-title">Explore Locations</h2>
+          </div>
+          <p class="text-muted m-0 d-none d-sm-block">Search any city or address to view it on the map</p>
+        </div>
+
+        <!-- Search Controls -->
+        <div class="search-bar-container p-3 bg-light d-flex flex-wrap gap-2 align-items-center">
+          <mat-form-field appearance="outline" class="flex-grow-1 search-field" subscriptSizing="dynamic">
+            <mat-label>Enter city or address</mat-label>
+            <input matInput [(ngModel)]="searchQuery" (keyup.enter)="searchLocation()" placeholder="e.g. New Delhi, Paris, New York...">
+            @if (searchQuery) {
+              <button matSuffix mat-icon-button aria-label="Clear" (click)="searchQuery = ''; clearSearch()">
+                <mat-icon>close</mat-icon>
+              </button>
+            }
+          </mat-form-field>
+          
+          <button mat-raised-button color="primary" class="search-btn px-4" [disabled]="isSearching" (click)="searchLocation()">
+            @if (isSearching) {
+              <span class="d-flex align-items-center gap-2">
+                <mat-icon class="search-spinner-icon">sync</mat-icon>
+                <span>Searching...</span>
+              </span>
+            } @else {
+              <span class="d-flex align-items-center gap-2">
+                <mat-icon>search</mat-icon>
+                <span>Search</span>
+              </span>
+            }
+          </button>
+
+          <button mat-stroked-button class="location-btn" (click)="getCurrentLocation()" matTooltip="Use My Location">
+            <mat-icon>my_location</mat-icon> Current Location
+          </button>
+        </div>
+
+        <!-- Map Area -->
+        <div class="map-container-relative">
+          <div id="map" class="map-view"></div>
+          
+          @if (errorMessage) {
+            <div class="alert alert-danger error-overlay animate-fade-in m-3">
+              <mat-icon>error_outline</mat-icon>
+              <span>{{ errorMessage }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
