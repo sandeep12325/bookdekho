@@ -18,5 +18,6 @@ export const routes: Routes = [
     { path: 'wishlist', component: WishlistComponent },
     { path: 'cart', component: CartComponent },
     { path: 'map', loadComponent: () => import('./pages/map/map.component').then(m => m.MapComponent) },
+    { path: 'school-server', loadComponent: () => import('./pages/school-server/school-server.component').then(m => m.SchoolServerComponent) },
     { path: 'books', loadChildren: () => import('./pages/book/book.module').then(m => m.BookModule) }
 ];

@@ -1,0 +1,976 @@
+// Colors
+$school-dark-purple: #1e1346;
+$school-builder-purple: #6a1b9a;
+$school-builder-gray: #f5f6f8;
+$school-primary: #5c3eb8;
+$school-primary-light: #ece7f8;
+$school-text-main: #2a2249;
+$school-text-muted: #66607d;
+$school-pink: #f48fb1;
+$school-pink-light: #fbe4ec;
+$school-teal: #4db6ac;
+$school-teal-light: #e0f2f1;
+$school-yellow: #ffd54f;
+$school-yellow-light: #fff8e1;
+$school-blue: #4fc3f7;
+$school-blue-light: #e1f5fe;
+
+// Font family stack
+$school-fonts: "Outfit", "Inter", system-ui, -apple-system, sans-serif;
+
+.school-template-wrapper {
+  font-family: $school-fonts;
+  background-color: #fcfbfe;
+  color: $school-text-main;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+// ----------------------------------------------------
+// 1. BUILDER PREVIEW BANNER (Header outside the school page)
+// ----------------------------------------------------
+.builder-preview-banner {
+  background-color: $school-builder-gray;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  @media (min-width: 992px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .banner-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: #757575;
+
+    .home-link {
+      color: $school-builder-purple;
+      font-weight: 500;
+      cursor: pointer;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .divider {
+      color: #bdbdbd;
+    }
+
+    .active-crumb {
+      color: #212121;
+      font-weight: 500;
+    }
+
+    .template-id {
+      color: #9e9e9e;
+    }
+  }
+
+  .banner-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    @media (min-width: 576px) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 992px) {
+      gap: 2rem;
+    }
+
+    .builder-title {
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: #212121;
+      margin: 0;
+    }
+
+    .builder-actions {
+      display: flex;
+      gap: 0.75rem;
+
+      .btn-orange {
+        background-color: #ff6d00;
+        color: white;
+        font-weight: 500;
+        border-radius: 6px;
+        padding: 0.5rem 1.5rem;
+        height: 44px;
+        box-shadow: 0 4px 6px rgba(255, 109, 0, 0.2);
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: #e65100;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 12px rgba(255, 109, 0, 0.3);
+        }
+      }
+
+      .btn-demo {
+        border: 1px solid #e0e0e0;
+        background-color: white;
+        color: #424242;
+        font-weight: 500;
+        border-radius: 6px;
+        padding: 0.5rem 1.5rem;
+        height: 44px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: #f5f5f5;
+          border-color: #bdbdbd;
+        }
+      }
+    }
+  }
+}
+
+// ----------------------------------------------------
+// 2. MAIN TEMPLATE SITE
+// ----------------------------------------------------
+.showcase-content {
+  max-width: 1400px;
+  margin: 2rem auto;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+// SIMULATED SITE HEADER
+.template-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  background-color: white;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .logo-mark {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3px;
+      width: 36px;
+      height: 36px;
+      transform: rotate(45deg);
+
+      .mark-block {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+
+        &.mark-blue { background-color: $school-blue; }
+        &.mark-yellow { background-color: $school-yellow; }
+        &.mark-pink { background-color: $school-pink; }
+        &.mark-green { background-color: $school-teal; }
+      }
+    }
+
+    .logo-text {
+      .logo-main {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: $school-text-main;
+        margin: 0;
+        line-height: 1.1;
+      }
+      .logo-sub {
+        font-size: 0.75rem;
+        color: $school-text-muted;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+    }
+  }
+
+  .template-nav {
+    display: flex;
+    gap: 2rem;
+
+    @media (max-width: 576px) {
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-item {
+      color: $school-text-main;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.25s ease;
+
+      &:hover {
+        color: $school-primary;
+      }
+    }
+  }
+
+  .social-circles {
+    display: flex;
+    gap: 0.6rem;
+
+    .social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: white;
+      transition: all 0.3s ease;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      &.youtube-icon { background-color: #d32f2f; }
+      &.facebook-icon { background-color: #1976d2; }
+      &.twitter-icon { background-color: #03a9f4; }
+      &.instagram-icon { background-color: #e040fb; }
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        filter: brightness(1.1);
+      }
+    }
+  }
+}
+
+// SIMULATED HERO BANNER
+.template-hero {
+  position: relative;
+  background: radial-gradient(circle at 80% 20%, #f7f3ff 0%, #ffffff 70%);
+  padding: 4rem 3rem 6rem 3rem;
+  overflow: hidden;
+
+  @media (max-width: 992px) {
+    padding: 3rem 1.5rem 4rem 1.5rem;
+  }
+
+  // Floating Background Blobs
+  .hero-bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 1;
+
+    &.blob-purple {
+      width: 300px;
+      height: 300px;
+      background-color: rgba($school-primary, 0.08);
+      top: -50px;
+      right: 10%;
+    }
+    &.blob-pink {
+      width: 250px;
+      height: 250px;
+      background-color: rgba($school-pink, 0.08);
+      bottom: 50px;
+      left: 5%;
+    }
+    &.blob-blue {
+      width: 200px;
+      height: 200px;
+      background-color: rgba($school-blue, 0.05);
+      top: 40%;
+      right: 40%;
+    }
+  }
+
+  // Floating Animated Doodles
+  .floating-doodle {
+    position: absolute;
+    font-size: 1.5rem;
+    user-select: none;
+    z-index: 2;
+    animation: float 6s ease-in-out infinite alternate;
+
+    &.doodle-star-1 {
+      top: 15%;
+      left: 10%;
+      color: $school-blue;
+      animation-duration: 4s;
+    }
+    &.doodle-star-2 {
+      top: 35%;
+      right: 15%;
+      color: $school-pink;
+      animation-duration: 5s;
+    }
+    &.doodle-book {
+      bottom: 15%;
+      right: 45%;
+      font-size: 2rem;
+      animation-duration: 7s;
+    }
+    &.doodle-pencil {
+      top: 50%;
+      left: 45%;
+      font-size: 1.8rem;
+      animation-duration: 5.5s;
+    }
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+
+    @media (min-width: 992px) {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+
+  .hero-text-content {
+    .color-dots {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+
+        &.yellow { background-color: $school-yellow; }
+        &.green { background-color: $school-teal; }
+        &.pink { background-color: $school-pink; }
+        &.purple { background-color: $school-primary; }
+      }
+    }
+
+    .hero-heading {
+      font-size: 2.8rem;
+      font-weight: 850;
+      color: $school-text-main;
+      line-height: 1.15;
+      margin: 0 0 1.5rem 0;
+
+      @media (min-width: 576px) {
+        font-size: 3.5rem;
+      }
+
+      .highlight-text {
+        color: $school-primary;
+        position: relative;
+        display: inline-block;
+      }
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: $school-text-muted;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+      max-width: 540px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+
+      .btn-enroll-kid {
+        background-color: $school-primary;
+        color: white;
+        font-weight: 600;
+        font-size: 1.05rem;
+        border-radius: 50px;
+        padding: 0.75rem 2rem;
+        height: 52px;
+        box-shadow: 0 6px 20px rgba(92, 62, 184, 0.25);
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: darken($school-primary, 8%);
+          transform: translateY(-2px);
+          box-shadow: 0 8px 25px rgba(92, 62, 184, 0.35);
+        }
+      }
+
+      .btn-learn-more {
+        color: $school-text-main;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 0.5rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.25s ease;
+
+        mat-icon {
+          transition: transform 0.25s ease;
+        }
+
+        &:hover {
+          color: $school-primary;
+          mat-icon {
+            transform: translateX(4px);
+          }
+        }
+      }
+    }
+  }
+
+  .hero-image-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .circular-frame-wrapper {
+      position: relative;
+      width: 320px;
+      height: 320px;
+
+      @media (min-width: 576px) {
+        width: 380px;
+        height: 380px;
+      }
+
+      .circle-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+      }
+
+      .background-circle {
+        background-color: $school-pink-light;
+        transform: scale(0.92);
+        z-index: 1;
+        box-shadow: inset 0 0 40px rgba($school-pink, 0.1);
+      }
+
+      .border-dashed-circle {
+        border: 2px dashed rgba($school-pink, 0.4);
+        transform: scale(0.97);
+        z-index: 2;
+        animation: spin 30s linear infinite;
+      }
+
+      .school-kid-img {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        height: auto;
+        z-index: 3;
+        filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.12));
+      }
+    }
+  }
+}
+
+// ----------------------------------------------------
+// 3. CORE FEATURES SECTION (01, 02, 03 cards)
+// ----------------------------------------------------
+.features-section {
+  background-color: white;
+  padding: 3rem 1.5rem;
+  margin-top: -3rem;
+  position: relative;
+  z-index: 5;
+
+  .section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .feature-card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 2rem 1.75rem;
+    box-shadow: 0 10px 30px rgba($school-text-main, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba($school-text-main, 0.08);
+      border-color: rgba($school-primary, 0.15);
+    }
+
+    .feature-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: rgba($school-primary, 0.15);
+      margin-bottom: 0.75rem;
+      line-height: 1;
+    }
+
+    .feature-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: $school-text-main;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .feature-desc {
+      font-size: 0.95rem;
+      color: $school-text-muted;
+      line-height: 1.5;
+      margin: 0;
+    }
+  }
+}
+
+// ----------------------------------------------------
+// 4. PROGRAMS GRID SECTION
+// ----------------------------------------------------
+.programs-section {
+  padding: 5rem 1.5rem;
+  background-color: #faf9fd;
+
+  .section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: $school-primary;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-main-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: $school-text-main;
+      margin: 0 0 1rem 0;
+
+      @media (min-width: 576px) {
+        font-size: 2.4rem;
+      }
+    }
+
+    .header-divider {
+      width: 60px;
+      height: 4px;
+      background-color: $school-primary;
+      border-radius: 20px;
+      margin: 0 auto;
+    }
+  }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @media (min-width: 992px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .program-card {
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .program-icon-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+
+      mat-icon {
+        font-size: 28px;
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    .program-title {
+      font-size: 1.4rem;
+      font-weight: 750;
+      color: $school-text-main;
+      margin: 0 0 1rem 0;
+    }
+
+    .program-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: $school-text-muted;
+
+        mat-icon {
+          font-size: 16px;
+          width: 16px;
+          height: 16px;
+          color: $school-primary;
+        }
+      }
+    }
+
+    .program-desc {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: $school-text-muted;
+      margin: 0 0 2rem 0;
+      flex-grow: 1;
+    }
+
+    .program-learn-btn {
+      align-self: flex-start;
+      padding: 0;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: $school-primary;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+
+      mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+        transition: transform 0.25s ease;
+      }
+
+      &:hover {
+        mat-icon {
+          transform: translateX(4px);
+        }
+      }
+    }
+
+    // Color Theme Implementations
+    &.program-card-yellow {
+      background-color: $school-yellow-light;
+      .program-icon-badge {
+        background-color: $school-yellow;
+        color: darken($school-yellow, 35%);
+      }
+      &:hover {
+        border-color: rgba($school-yellow, 0.3);
+      }
+    }
+
+    &.program-card-pink {
+      background-color: $school-pink-light;
+      .program-icon-badge {
+        background-color: $school-pink;
+        color: white;
+      }
+      &:hover {
+        border-color: rgba($school-pink, 0.3);
+      }
+    }
+
+    &.program-card-teal {
+      background-color: $school-teal-light;
+      .program-icon-badge {
+        background-color: $school-teal;
+        color: white;
+      }
+      &:hover {
+        border-color: rgba($school-teal, 0.3);
+      }
+    }
+  }
+}
+
+// ----------------------------------------------------
+// 5. INTERACTIVE SECTION: ESTIMATOR & FAQ
+// ----------------------------------------------------
+.interactive-section {
+  padding: 5rem 1.5rem;
+  background-color: white;
+
+  .section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .interactive-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+
+    @media (min-width: 992px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .widget-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: $school-text-main;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .widget-desc {
+    font-size: 0.95rem;
+    color: $school-text-muted;
+    margin: 0 0 2rem 0;
+  }
+
+  // Calculator Widget Styles
+  .fee-calculator-card {
+    background-color: #faf9fd;
+    border-radius: 24px;
+    padding: 2.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+
+    @media (max-width: 576px) {
+      padding: 1.5rem;
+    }
+
+    .calculator-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .field-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      display: block;
+      color: $school-text-main;
+    }
+
+    .checkbox-addons {
+      background-color: white;
+      padding: 1.25rem;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .checkbox-wrapper {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: $school-primary;
+        margin-top: 2px;
+        cursor: pointer;
+      }
+
+      label {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+        cursor: pointer;
+
+        strong {
+          font-size: 0.95rem;
+          color: $school-text-main;
+        }
+
+        span {
+          font-size: 0.8rem;
+          color: $school-text-muted;
+          margin-top: 2px;
+        }
+      }
+    }
+
+    .calculation-result {
+      background-color: $school-primary-light;
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+
+      .fee-label {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: darken($school-primary, 15%);
+      }
+
+      .fee-value {
+        font-size: 1.8rem;
+        font-weight: 850;
+        color: $school-primary;
+        display: flex;
+        align-items: baseline;
+        gap: 0.25rem;
+
+        .fee-period {
+          font-size: 0.8rem;
+          font-weight: 500;
+          color: $school-text-muted;
+        }
+      }
+    }
+
+    .btn-enroll-now {
+      background-color: $school-primary;
+      color: white;
+      font-weight: 700;
+      border-radius: 12px;
+      height: 48px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: darken($school-primary, 8%);
+      }
+    }
+  }
+
+  // FAQ Accordion Styles
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .faq-card {
+    background-color: #faf9fd;
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: rgba($school-primary, 0.15);
+      background-color: #f7f5fb;
+    }
+
+    &.is-open {
+      background-color: white;
+      border-color: rgba($school-primary, 0.25);
+      box-shadow: 0 8px 20px rgba($school-primary, 0.05);
+
+      .faq-toggle-icon {
+        color: $school-primary;
+        transform: rotate(180deg);
+      }
+    }
+
+    .faq-question-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-question-text {
+      font-weight: 700;
+      font-size: 1rem;
+      color: $school-text-main;
+      line-height: 1.4;
+    }
+
+    .faq-toggle-icon {
+      color: $school-text-muted;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .faq-answer-panel {
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+    }
+
+    .faq-answer-text {
+      margin: 1rem 0 0 0;
+      font-size: 0.92rem;
+      color: $school-text-muted;
+      line-height: 1.6;
+    }
+  }
+}
+
+// ----------------------------------------------------
+// 6. ANIMATIONS
+// ----------------------------------------------------
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+@keyframes spin {
+  100% {
+    transform: scale(0.97) rotate(360deg);
+  }
+}
